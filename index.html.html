@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAMIT cek lowongan</title>
+<meta name="claude:search" content="Purwarupa aplikasi web PAMIT untuk memeriksa iklan lowongan kerja luar negeri terhadap izin perekrutan resmi sebelum berangkat. Pengguna menempel teks atau mengunggah tangkapan layar iklan, melihat status hijau, kuning, atau merah, lalu membuat kartu pamit untuk keluarga dan draf laporan. Tampilan terang bergaya catatan dengan bilah samping, kartu angka, dan diagram alur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#16181d);--panel:light-dark(#ffffff,#1f2229);--soft:light-dark(#f3f4f6,#262a33);--ink:light-dark(#1f2a37,#e8ebf0);--mute:light-dark(#5b6472,#a3abb8);--line:light-dark(#e3e5e8,#343944);--navy:light-dark(#1f3a5f,#8fb4e3);--teal:#2a9d8f;--amber:#d98e04;--red:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em;color:var(--navy)}h2{font-size:26px}h3{font-size:18px}
+button,.btn{font:600 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,textarea,select{font:16px Poppins,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+aside .logo{font:700 26px Poppins;letter-spacing:.5px;margin-bottom:2px}aside .tag{font-size:13px;opacity:.85;margin-bottom:18px}
+aside a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;min-height:44px}
+aside a:hover,aside a.on{background:rgba(255,255,255,.14)}aside .dot{width:10px;height:10px;border-radius:50%;flex:none}
+aside .foot{margin-top:auto;font-size:12px;opacity:.8}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px;padding:12px}aside .tag,aside .foot{display:none}aside .logo{width:100%;font-size:20px}}
+</style>
+<div class="app">
+<aside aria-label="Navigasi">
+ <div class="logo">PAMIT</div>
+ <div class="tag">Cek lowongan sebelum berpamitan</div>
+ <a href="#beranda" data-s="beranda"><span class="dot" style="background:#8fd3ff"></span>Beranda</a>
+ <a href="#cek" data-s="cek"><span class="dot" style="background:var(--teal)"></span>Cek lowongan</a>
+ <a href="#pamit" data-s="pamit"><span class="dot" style="background:var(--teal)"></span>Kartu pamit</a>
+ <a href="#lapor" data-s="lapor"><span class="dot" style="background:var(--red)"></span>Lapor iklan</a>
+ <a href="#izin" data-s="izin"><span class="dot" style="background:var(--amber)"></span>Data izin</a>
+ <a href="#uji" data-s="uji"><span class="dot" style="background:#fff"></span>Uji kasus nyata</a>
+ <div class="foot">Purwarupa esai GOLDEN QUILL 2027<br>Tim Mr Niknos Congratulations Graduation</div>
+</aside>
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}.hero p.lead{font-size:17px;color:var(--mute);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.st b{display:block;font-size:30px;line-height:1.1}.st span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:6px;background:var(--soft);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.fs{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.fs strong{display:block;color:#fff;border-radius:8px;padding:6px 4px;margin-bottom:6px;font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="beranda">
+ <div class="hero">
+  <div>
+   <h1>Sebelum berangkat, cocokkan lowongan dengan izin resmi</h1>
+   <p class="lead">Tempel teks atau unggah tangkapan layar iklan kerja luar negeri. PAMIT memeriksanya terhadap izin perekrutan aktif, memberi status hijau, kuning, atau merah, lalu menyiapkan kartu pamit untuk keluarga.</p>
+   <a class="btn pri" href="#cek">Cek lowongan sekarang</a>
+  </div>
+  <div class="stats" aria-label="Angka kunci">
+   <div class="st"><b style="color:var(--navy)">15.164</b><span>WNI terjerat penipuan daring, 1 Jan–20 Nov 2026</span><div class="bar"><i style="width:100%;background:var(--navy)"></i></div></div>
+   <div class="st"><b style="color:var(--red)">± 47</b><span>orang per hari masuk jaringan, hitungan penulis</span><div class="bar"><i style="width:47%;background:var(--red)"></i></div></div>
+   <div class="st"><b style="color:var(--teal)">73,56%</b><span>posisi kerja resmi masih terbuka, 15 Nov 2026</span><div class="bar"><i style="width:73.56%;background:var(--teal)"></i></div></div>
+   <div class="st"><b style="color:var(--red)">91,2%</b><span>berada di Kamboja, bukan negara penempatan</span><div class="bar"><i style="width:91.2%;background:var(--amber)"></i></div></div>
+  </div>
+ </div>
+ <div class="flow" aria-label="Lima modul">
+  <div class="fs"><strong style="background:var(--navy)">1 Baca</strong>teks iklan jadi empat kolom</div>
+  <div class="fs"><strong style="background:var(--navy)">2 Cocok</strong>dengan izin perekrutan aktif</div>
+  <div class="fs"><strong style="background:var(--navy)">3 Tanda</strong>tiga tanda bahaya</div>
+  <div class="fs"><strong style="background:var(--teal)">4 Pamit</strong>kartu untuk keluarga</div>
+  <div class="fs"><strong style="background:var(--red)">5 Lapor</strong>iklan merah ke kanal aduan</div>
+ </div>
+ <p class="small">Sumber angka: Kemlu melalui Metrotvnews.com (2026), KP2MI melalui InfoPublik (2026), Antara (2026). Angka per hari dan persen Kamboja dihitung penulis.</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields label{font-size:13px;font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{border-radius:14px;padding:18px;color:#fff}.status b{font-size:34px;display:block;line-height:1}
+.why li{margin-bottom:6px}
+@media(max-width:900px){.two,.fields{grid-template-columns:1fr}}
+</style>
+<section id="cek">
+ <h2>Cek lowongan</h2>
+ <p class="small">Teks dan gambar diproses di peramban ini. Hanya empat kolom yang dipakai untuk pencocokan.</p>
+ <div class="two">
+  <div class="card">
+   <h3>1 Masukkan iklan</h3>
+   <textarea id="txt" rows="7" placeholder="Tempel teks iklan lowongan di sini"></textarea>
+   <div class="chips">
+    <button type="button" data-ex="0">Contoh pola Kamboja</button>
+    <button type="button" data-ex="1">Contoh pola Vietnam</button>
+    <button type="button" data-ex="2">Contoh iklan resmi</button>
+   </div>
+   <p class="small">Contoh disusun penulis dari modus yang tercatat pada sumber (Republika, 2026; Tirto.id, 2026; Pratamawaty dkk., 2024). Contoh iklan resmi bersifat simulasi.</p>
+   <label class="small" for="img">Atau unggah tangkapan layar</label>
+   <input id="img" type="file" accept="image/*">
+   <p class="small" id="ocr"></p>
+   <button class="pri" id="baca" type="button">Baca iklan</button>
+  </div>
+  <div class="card">
+   <h3>2 Periksa empat kolom</h3>
+   <p class="small">Kolom terisi otomatis. Bila keliru, ubah langsung. Ini jalur cadangan.</p>
+   <div class="fields">
+    <div><label for="f-neg">Negara tujuan</label><input id="f-neg"></div>
+    <div><label for="f-jab">Jabatan</label><input id="f-jab"></div>
+    <div><label for="f-pt">Nama perusahaan</label><input id="f-pt"></div>
+    <div><label for="f-kan">Kanal perekrutan</label><input id="f-kan"></div>
+   </div>
+   <div class="chips">
+    <label><input type="checkbox" id="c-visa" style="width:auto"> Disebut memakai visa wisata atau kunjungan</label>
+   </div>
+   <button class="pri" id="periksa" type="button">Periksa terhadap izin resmi</button>
+  </div>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div id="hasil" class="status" style="background:var(--soft);color:var(--mute)"><b>Belum diperiksa</b>Masukkan iklan lalu tekan Periksa.</div>
+  <div class="card"><h3>Alasan status</h3><ul class="why" id="why"><li>Belum ada pemeriksaan.</li></ul></div>
+ </div>
+</section>
+
+<style>
+.kartu{max-width:520px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.kartu .top{padding:16px 18px;color:#fff}.kartu .top b{font-size:22px}.kartu .bd{padding:16px 18px;display:grid;gap:6px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
+<section id="pamit">
+ <h2>Kartu pamit</h2>
+ <p class="small">Kartu hanya dikirim bila pengguna setuju. Keluarga ikut memutuskan sebelum tiket dibeli.</p>
+ <div class="kartu" id="kartu"><div class="top" style="background:var(--mute)"><b>Belum ada hasil</b></div><div class="bd">Periksa sebuah lowongan terlebih dahulu.</div></div>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="setuju" style="width:auto"> Saya setuju kartu ini dibagikan kepada keluarga</label>
+ <div class="row"><button id="salin" type="button">Salin teks kartu</button><a class="btn pri" id="wa" href="#pamit" aria-disabled="true">Kirim lewat WhatsApp</a></div>
+ <p class="small" id="msg"></p>
+</section>
+
+<section id="lapor">
+ <h2>Lapor iklan merah</h2>
+ <p class="small">Draf aduan untuk kanal resmi KP2MI, yaitu pusat panggilan, surat, atau media sosial resmi kementerian (Permen P2MI 23/2025 Pasal 4 ayat 5). Purwarupa ini tidak mengirim apa pun.</p>
+ <textarea id="aduan" rows="7" readonly>Belum ada iklan berstatus merah.</textarea>
+ <div class="row"><button id="salin2" type="button">Salin draf aduan</button></div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;color:#fff;font-weight:600;font-size:13px}
+</style>
+<section id="izin">
+ <h2>Data izin yang dipakai</h2>
+ <div class="two">
+  <div class="card">
+   <h3>Izin perekrutan aktif</h3>
+   <p class="small">Simulasi. Pada Fase II daftar ini dibaca dari SISKOP2MI melalui kerja sama dengan KP2MI.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Perusahaan</th><th>Negara</th><th>Jabatan</th></tr></thead><tbody id="tb-izin"></tbody></table></div>
+  </div>
+  <div class="card">
+   <h3>Negara tanpa izin penempatan</h3>
+   <p>Kamboja <span class="pill" style="background:var(--red)">merah otomatis</span></p>
+   <p class="small">Pemerintah menegaskan Kamboja bukan negara penempatan pekerja migran (Antara, 2026).</p>
+   <h3 style="margin-top:16px">Dihitung nyata dan disimulasikan</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Bagian</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Aturan status hijau, kuning, merah</td><td>Dihitung nyata</td></tr>
+    <tr><td>Pendeteksi kanal grup dan visa wisata</td><td>Dihitung nyata</td></tr>
+    <tr><td>Uji enam kasus terdokumentasi</td><td>Dihitung nyata, identik dengan Lampiran 3</td></tr>
+    <tr><td>Daftar izin perekrutan aktif</td><td>Disimulasikan</td></tr>
+    <tr><td>Pembacaan teks dari gambar</td><td>Nyata bila pustaka pengenal teks termuat</td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section id="uji">
+ <h2>Uji pada enam kasus nyata</h2>
+ <p class="small">Atribut diambil hanya dari yang tertulis pada sumber. Atribut yang tidak disebut dibiarkan kosong.</p>
+ <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px" id="ringkas"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Kasus</th><th>Negara pada iklan</th><th>Tanda tercatat</th><th>Status</th></tr></thead><tbody id="tb-uji"></tbody></table></div>
+</section>
+</main>
+</div>
+
+<script>
+{
+const C={HIJAU:'#2a9d8f',KUNING:'#d98e04',MERAH:'#c0392b'};
+const TANPA=['kamboja','cambodia'];
+const NEG=['kamboja','cambodia','vietnam','thailand','myanmar','laos','malaysia','taiwan','hong kong','singapura','jepang','korea selatan','turki','turkiye','arab saudi','jerman','australia'];
+const IZIN=[{pt:'PT Contoh Karya Migran',neg:'taiwan',jab:'operator pabrik'},{pt:'PT Contoh Rawat Sejahtera',neg:'jepang',jab:'perawat lansia'},{pt:'PT Contoh Dapur Nusantara',neg:'turki',jab:'koki'},{pt:'PT Contoh Kapal Bahari',neg:'korea selatan',jab:'awak kapal'}];
+const EX=[
+`LOKER LUAR NEGERI GAJI 1.000-1.500 USD!! Dibutuhkan admin customer service dan operator e-commerce di Kamboja. Tanpa pengalaman, tiket dan visa ditanggung, berangkat pakai visa turis transit Thailand. Minat langsung gabung grup Telegram kami.`,
+`Lowongan pelayan restoran di Vietnam, gaji jauh lebih besar dari di kampung. Hubungi kakak perekrut lewat pesan pribadi Facebook, proses cepat, berangkat bulan depan.`,
+`PT Contoh Dapur Nusantara membuka lowongan koki di Turki. Penempatan resmi melalui SISKOP2MI, visa kerja, pelatihan sebelum berangkat.`];
+const $=id=>document.getElementById(id);
+$('tb-izin').innerHTML=IZIN.map(r=>`<tr><td>${r.pt}</td><td>${cap(r.neg)}</td><td>${cap(r.jab)}</td></tr>`).join('');
+function cap(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('txt').value=EX[+b.dataset.ex];baca()});
+function baca(){
+ const t=$('txt').value.toLowerCase();
+ const neg=NEG.find(n=>t.includes(n))||'';
+ const pt=(t.match(/\bpt\.? [a-z ]+?(?= membuka| merekrut| mencari|,|\.)/)||[''])[0];
+ const jabs=['customer service','operator e-commerce','operator','admin','pelayan restoran','koki','perawat lansia','operator pabrik','awak kapal','penjual ponsel'];
+ const jab=jabs.find(j=>t.includes(j))||'';
+ const kanal=/telegram/.test(t)?'grup Telegram':/facebook/.test(t)?'Facebook':/grup|pesan pribadi|dm\b/.test(t)?'grup atau pesan pribadi':'';
+ $('f-neg').value=cap(neg);$('f-jab').value=cap(jab);$('f-pt').value=pt?pt.toUpperCase().replace(/^PT /,'PT ').replace(/\b(\w)(\w*)/g,(m,a,b)=>a+b.toLowerCase()).replace(/^Pt/,'PT'):'';
+ $('f-kan').value=kanal;$('c-visa').checked=/visa (turis|wisata|kunjungan)/.test(t);
+}
+$('baca').onclick=baca;
+let hasil=null;
+function status(k){
+ const neg=k.neg.toLowerCase().trim(),pt=k.pt.toLowerCase().trim(),jab=k.jab.toLowerCase().trim();
+ const why=[];
+ const cocok=IZIN.find(r=>r.neg===neg&&r.pt.toLowerCase()===pt&&r.jab===jab);
+ if(cocok){why.push('Perusahaan, negara, dan jabatan cocok dengan satu izin aktif.');return{s:'HIJAU',why}}
+ why.push('Tidak ditemukan izin aktif dengan perusahaan, negara, dan jabatan yang sama.');
+ let merah=false;
+ if(TANPA.includes(neg)){merah=true;why.push('Negara tujuan bukan negara penempatan pekerja migran.')}
+ if(k.tanpaPT===true||(k.tanpaPT===undefined&&!pt)){if(k.tanpaPT!==undefined||k.cekPT){merah=true;why.push('Iklan tidak mencantumkan nama perusahaan.')}}
+ if(k.kanal){merah=true;why.push('Perekrutan lewat '+k.kanal+'.')}
+ if(k.visa){merah=true;why.push('Keberangkatan memakai visa wisata atau kunjungan.')}
+ if(!merah)why.push('Tidak ada tanda bahaya tercatat. Status kuning bukan status aman, konfirmasi ke layanan resmi.');
+ return{s:merah?'MERAH':'KUNING',why}
+}
+$('periksa').onclick=()=>{
+ const k={neg:$('f-neg').value,pt:$('f-pt').value,jab:$('f-jab').value,kanal:$('f-kan').value,visa:$('c-visa').checked,cekPT:true};
+ hasil={...k,...status(k)};
+ const h=$('hasil');h.style.background=C[hasil.s];h.style.color='#fff';
+ h.innerHTML=`<b>${hasil.s}</b>${hasil.s==='HIJAU'?'Lowongan cocok dengan izin resmi.':hasil.s==='MERAH'?'Jangan berangkat sebelum dikonfirmasi. Laporkan iklan ini.':'Lowongan belum terbukti resmi. Konfirmasi dulu.'}`;
+ $('why').innerHTML=hasil.why.map(w=>`<li>${esc(w)}</li>`).join('');
+ const top=document.querySelector('#kartu .top');top.style.background=C[hasil.s];
+ top.innerHTML=`<b>Status ${hasil.s}</b>`;
+ document.querySelector('#kartu .bd').innerHTML=`<div><strong>Negara</strong> ${esc(hasil.neg||'tidak terbaca')}</div><div><strong>Jabatan</strong> ${esc(hasil.jab||'tidak terbaca')}</div><div><strong>Perusahaan</strong> ${esc(hasil.pt||'tidak tercantum')}</div><div class="small">${esc(hasil.why[0])}</div><div class="small">Bila ragu, hubungi kanal aduan resmi KP2MI sebelum membeli tiket.</div>`;
+ $('aduan').value=hasil.s==='MERAH'?`Aduan iklan lowongan luar negeri berstatus merah\nNegara pada iklan: ${hasil.neg||'-'}\nJabatan: ${hasil.jab||'-'}\nPerusahaan: ${hasil.pt||'tidak tercantum'}\nKanal: ${hasil.kanal||'-'}\nAlasan: ${hasil.why.slice(1).join(' ')}\nTangkapan layar dilampirkan oleh pelapor.`:'Iklan ini tidak berstatus merah.';
+ updWA();location.hash='cek';
+};
+function teksKartu(){return hasil?`KARTU PAMIT\nStatus lowongan: ${hasil.s}\nNegara: ${hasil.neg||'-'}\nJabatan: ${hasil.jab||'-'}\nPerusahaan: ${hasil.pt||'tidak tercantum'}\n${hasil.why.join(' ')}`:''}
+function updWA(){const a=$('wa');if(hasil&&$('setuju').checked){a.href='https://wa.me/?text='+encodeURIComponent(teksKartu());a.removeAttribute('aria-disabled')}else{a.href='#pamit';a.setAttribute('aria-disabled','true')}}
+$('setuju').onchange=updWA;
+$('salin').onclick=async()=>{if(!hasil){$('msg').textContent='Belum ada hasil.';return}try{await navigator.clipboard.writeText(teksKartu());$('msg').textContent='Teks kartu disalin.'}catch(e){$('msg').textContent='Salin tidak tersedia di sini.'}};
+$('salin2').onclick=async()=>{try{await navigator.clipboard.writeText($('aduan').value)}catch(e){}};
+$('img').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;$('ocr').textContent='Membaca teks dari gambar...';
+ try{
+  if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  const r=await Promise.race([Tesseract.recognize(f,'eng'),new Promise((_,no)=>setTimeout(()=>no('waktu habis'),45000))]);
+  $('txt').value=r.data.text;$('ocr').textContent='Teks terbaca. Periksa empat kolom.';baca();
+ }catch(err){$('ocr').textContent='Pembacaan gambar belum tersedia di pratinjau ini. Tempel teks iklan atau isi empat kolom secara manual.'}
+};
+const KASUS=[
+ {id:'Ryansyah dan 13 warga Palembang, 2026',src:'Tirto.id (2026)',neg:'Vietnam',kanal:'',visa:false,tanpaPT:null},
+ {id:'249 WNI dipulangkan Bareskrim, Jan 2026',src:'Republika (2026)',neg:'Kamboja',kanal:'grup Facebook dan Telegram',visa:true,tanpaPT:null},
+ {id:'232 WNI direkrut lewat media sosial, 2022',src:'Pratamawaty dkk. (2024)',neg:'Kamboja',kanal:'',visa:false,tanpaPT:true},
+ {id:'Pola pekerja nonprosedural ke Kamboja',src:'Munte (2024)',neg:'Kamboja',kanal:'Telegram',visa:true,tanpaPT:null},
+ {id:'7 warga Tasikmalaya, pulang Jan 2026',src:'Detik (2026)',neg:'Thailand',kanal:'',visa:false,tanpaPT:null},
+ {id:'3 warga Jambi, pulang Apr 2026',src:'Metrotvnews.com (2026c)',neg:'',kanal:'',visa:false,tanpaPT:null}];
+const H=KASUS.map(k=>({...k,...status({neg:k.neg,pt:'',jab:'',kanal:k.kanal,visa:k.visa,tanpaPT:k.tanpaPT===true?true:undefined})}));
+$('tb-uji').innerHTML=H.map(k=>`<tr><td>${esc(k.id)}<div class="small">${esc(k.src)}</div></td><td>${esc(k.neg||'tidak disebut')}</td><td>${esc([k.kanal,k.visa?'visa wisata':'',k.tanpaPT?'tanpa nama perusahaan':''].filter(Boolean).join(', ')||'tidak tercatat')}</td><td><span class="pill" style="background:${C[k.s]}">${k.s}</span></td></tr>`).join('');
+const n=s=>H.filter(k=>k.s===s).length;
+$('ringkas').innerHTML=[['Kasus diuji',H.length,'var(--navy)'],['Hijau keliru',n('HIJAU'),'var(--teal)'],['Merah',n('MERAH'),'var(--red)'],['Kuning',n('KUNING'),'var(--amber)']].map(([a,b,c])=>`<div class="st"><b style="color:${c}">${b}</b><span>${a}</span></div>`).join('');
+const links=[...document.querySelectorAll('aside a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
